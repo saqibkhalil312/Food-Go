@@ -1,0 +1,7 @@
+{
+  "name": "Food Go",
+  "description": "Delicious Food, Delivered Fast. Order premium burgers, pizza, crispy fried chicken, shawarma, and fast-food delights with real-time tracking by Food Go (Abixion Digital Marketing Pvt Limited).",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
