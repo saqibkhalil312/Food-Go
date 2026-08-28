@@ -3,7 +3,6 @@ import { Search, Filter, SlidersHorizontal, Sparkles, Flame, Tag } from 'lucide-
 import { useFoodGo } from '../context/FoodGoContext';
 import { CATEGORIES } from '../data/mockData';
 import { FoodCard } from '../components/FoodCard';
-import { MenuImageSlider } from '../components/MenuImageSlider';
 import { FoodCategory } from '../types/food';
 
 export const MenuView: React.FC = () => {
@@ -54,9 +53,6 @@ export const MenuView: React.FC = () => {
     <div className="py-8 bg-stone-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Automatic 5-Image Slider (1.7s Duration) */}
-        <MenuImageSlider onSelectCategory={(cat) => setSelectedCategory(cat)} />
-
         {/* Page Title & Search Bar */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xs mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">

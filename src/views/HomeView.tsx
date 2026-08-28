@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeroSection } from '../components/HeroSection';
+import { MenuImageSlider } from '../components/MenuImageSlider';
 import { CategoryCarousel } from '../components/CategoryCarousel';
 import { FoodCard } from '../components/FoodCard';
 import { SpecialOffersBanner } from '../components/SpecialOffersBanner';
@@ -21,10 +22,17 @@ export const HomeView: React.FC = () => {
       {/* 1. Hero Section */}
       <HeroSection />
 
-      {/* 2. Food Categories Carousel */}
+      {/* 2. Automatic Featured 5-Image Specials Slider (1.7s Interval) */}
+      <section className="py-8 bg-stone-50 border-b border-stone-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <MenuImageSlider />
+        </div>
+      </section>
+
+      {/* 3. Food Categories Carousel */}
       <CategoryCarousel />
 
-      {/* 3. Bestselling & Popular Dishes */}
+      {/* 4. Bestselling & Popular Dishes */}
       <section className="py-12 bg-white border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           

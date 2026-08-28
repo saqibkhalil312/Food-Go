@@ -14,7 +14,7 @@ export interface SliderSlide {
   id: string;
   title: string;
   subtitle: string;
-  category: FoodCategory;
+  category: FoodCategory | 'All';
   badge: string;
   badgeColor: string;
   price: number;
@@ -24,6 +24,18 @@ export interface SliderSlide {
 }
 
 export const MENU_SLIDER_ITEMS: SliderSlide[] = [
+  {
+    id: 'foodgo-brand-intro',
+    title: 'Food Go - Express Gourmet Delivery',
+    subtitle: '100% Halal fresh ingredients, super-fast 20-25 mins doorstep delivery',
+    category: 'All',
+    badge: 'Official Brand Special • 30% OFF',
+    badgeColor: 'bg-red-600',
+    price: 699,
+    originalPrice: 999,
+    rating: 5.0,
+    image: foodGoLogo,
+  },
   {
     id: 'food-burger-1',
     title: 'Grand Double Smash Burger Combo',

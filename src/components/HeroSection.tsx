@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
-import { ArrowRight, Flame, Clock, ShieldCheck, Star, Search, Sparkles, PhoneCall, Bike, Utensils } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Flame, Clock, ShieldCheck, Star, Search, Sparkles, PhoneCall } from 'lucide-react';
 import { useFoodGo } from '../context/FoodGoContext';
 import { BUSINESS_INFO, foodGoLogo } from '../data/mockData';
 import heroImage from '../assets/images/hero_burger_combo_1787939275050.jpg';
 
 export const HeroSection: React.FC = () => {
   const { setActivePage, searchQuery, setSearchQuery, setSelectedCategory } = useFoodGo();
-  const [activeHeroTab, setActiveHeroTab] = useState<'delivery' | 'food'>('delivery');
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,18 +40,8 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Main Headline with high-contrast sharp typography */}
-            <div className="relative">
-              {/* Soft Logo Backdrop - non-interfering, low opacity */}
-              <div className="absolute -top-12 left-1/2 -translate-x-1/2 lg:translate-x-0 lg:-left-6 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none -z-0 opacity-20 select-none transition-all">
-                <img
-                  src={foodGoLogo}
-                  alt="Food Go Logo Backdrop"
-                  className="w-full h-full object-contain rotate-[-3deg]"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-
-              <h1 className="relative z-10 text-4xl sm:text-5xl lg:text-6xl font-black text-stone-950 tracking-tight leading-[1.15]">
+            <div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-stone-950 tracking-tight leading-[1.15]">
                 Delicious Food, <br className="hidden sm:inline" />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-red-600 to-amber-600 font-black">
                   Delivered Fast.
@@ -162,105 +151,38 @@ export const HeroSection: React.FC = () => {
 
           {/* Right Column: Hero Visual & Floating Badges */}
           <div className="lg:col-span-5 relative flex flex-col items-center">
-            
-            {/* Visual View Switcher Pill */}
-            <div className="flex items-center bg-stone-200/80 p-1 rounded-2xl mb-3 shadow-inner text-xs font-bold z-20">
-              <button
-                onClick={() => setActiveHeroTab('delivery')}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl transition-all cursor-pointer ${
-                  activeHeroTab === 'delivery'
-                    ? 'bg-white text-stone-900 shadow-md font-extrabold'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-              >
-                <Bike className="w-3.5 h-3.5 text-red-600" />
-                <span>Food Go Express</span>
-              </button>
-              <button
-                onClick={() => setActiveHeroTab('food')}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-xl transition-all cursor-pointer ${
-                  activeHeroTab === 'food'
-                    ? 'bg-white text-stone-900 shadow-md font-extrabold'
-                    : 'text-stone-600 hover:text-stone-900'
-                }`}
-              >
-                <Utensils className="w-3.5 h-3.5 text-amber-600" />
-                <span>Chef's Special Combo</span>
-              </button>
-            </div>
-
             <div className="relative max-w-md sm:max-w-lg w-full">
-              
-              {/* Main Visual: Food GO 3D Mascot Graphic OR Gourmet Burger Combo */}
-              {activeHeroTab === 'delivery' ? (
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-amber-500/10 via-white to-red-500/10 group p-4 flex flex-col items-center justify-center">
-                  <div className="relative w-full aspect-square max-h-96 flex items-center justify-center">
-                    <img
-                      src={foodGoLogo}
-                      alt="Food GO Express Delivery Mascot"
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-2xl"
-                      loading="eager"
-                      referrerPolicy="no-referrer"
-                    />
+              {/* Main Visual: Gourmet Burger Combo */}
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-900 group">
+                <img
+                  src={heroImage}
+                  alt="Food Go Signature Double Smash Burger with Golden Fries"
+                  className="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent" />
+                
+                <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between">
+                  <div>
+                    <span className="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
+                      Chef Special
+                    </span>
+                    <h2 className="font-bold text-lg text-white mt-1">
+                      Grand Double Smash Burger Combo
+                    </h2>
+                    <p className="text-xs text-stone-300">
+                      With melted cheddar & golden fries
+                    </p>
                   </div>
-
-                  <div className="w-full mt-2 bg-stone-900 text-white p-3.5 rounded-2xl flex items-center justify-between shadow-lg">
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="bg-gradient-to-r from-red-600 to-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
-                          Official Express Fleet
-                        </span>
-                        <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block" /> Live
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-sm text-white mt-1">
-                        Food Go Lightning Delivery
-                      </h3>
-                      <p className="text-[11px] text-stone-300">
-                        Hot & fresh delivered in 20-25 mins
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => setActivePage('menu')}
-                      className="bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs px-3.5 py-2 rounded-xl transition-colors shrink-0 shadow-md cursor-pointer"
-                    >
-                      Order Now
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => setActivePage('menu')}
+                    className="bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs px-3 py-2 rounded-xl transition-colors shrink-0 shadow-md cursor-pointer"
+                  >
+                    Order Now
+                  </button>
                 </div>
-              ) : (
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-900 group">
-                  <img
-                    src={heroImage}
-                    alt="Food Go Signature Double Smash Burger with Golden Fries"
-                    className="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    loading="eager"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent" />
-                  
-                  <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between">
-                    <div>
-                      <span className="bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wider">
-                        Chef Special
-                      </span>
-                      <h2 className="font-bold text-lg text-white mt-1">
-                        Grand Double Smash Burger Combo
-                      </h2>
-                      <p className="text-xs text-stone-300">
-                        With melted cheddar & golden fries
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => setActivePage('menu')}
-                      className="bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs px-3 py-2 rounded-xl transition-colors shrink-0 shadow-md cursor-pointer"
-                    >
-                      Order Now
-                    </button>
-                  </div>
-                </div>
-              )}
+              </div>
 
               {/* Floating Badge 1: Hot Deal */}
               <div className="absolute -top-3 -left-3 bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-xl border border-stone-100 flex items-center gap-3 animate-bounce duration-1000 z-10">

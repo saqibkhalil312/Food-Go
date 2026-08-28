@@ -8,7 +8,7 @@ interface MenuImageSliderProps {
 }
 
 export const MenuImageSlider: React.FC<MenuImageSliderProps> = ({ onSelectCategory }) => {
-  const { addToCart, setSelectedCategory } = useFoodGo();
+  const { addToCart, setSelectedCategory, setActivePage } = useFoodGo();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -52,6 +52,7 @@ export const MenuImageSlider: React.FC<MenuImageSliderProps> = ({ onSelectCatego
     } else {
       setSelectedCategory(slide.category);
     }
+    setActivePage('menu');
   };
 
   return (
@@ -199,22 +200,22 @@ export const MenuImageSlider: React.FC<MenuImageSliderProps> = ({ onSelectCatego
           />
         </div>
 
-        {/* 5 Thumbnail Selectors */}
-        <div className="grid grid-cols-5 gap-2 sm:gap-3">
+        {/* Thumbnail Selectors (Auto responsive for all slides) */}
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-2.5">
           {MENU_SLIDER_ITEMS.map((item, idx) => {
             const isSelected = idx === currentIndex;
             return (
               <button
                 key={item.id}
                 onClick={() => goToSlide(idx)}
-                className={`flex items-center gap-2 p-1.5 sm:p-2 rounded-xl transition-all text-left cursor-pointer border ${
+                className={`flex items-center gap-1.5 sm:gap-2 p-1 sm:p-2 rounded-xl transition-all text-left cursor-pointer border ${
                   isSelected
                     ? 'bg-stone-800 border-amber-500/80 shadow-md ring-2 ring-amber-500/20'
                     : 'bg-stone-900/50 border-stone-800 hover:bg-stone-800/60 opacity-60 hover:opacity-100'
                 }`}
               >
                 {/* Micro Thumbnail */}
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg overflow-hidden shrink-0 border border-stone-700 bg-stone-900">
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg overflow-hidden shrink-0 border border-stone-700 bg-stone-900">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -224,10 +225,10 @@ export const MenuImageSlider: React.FC<MenuImageSliderProps> = ({ onSelectCatego
                 </div>
 
                 <div className="hidden sm:block min-w-0 flex-1">
-                  <div className="text-[11px] font-bold text-white truncate">
+                  <div className="text-[10px] font-bold text-white truncate leading-tight">
                     {item.title}
                   </div>
-                  <div className="text-[10px] text-amber-400 font-mono font-bold">
+                  <div className="text-[9px] text-amber-400 font-mono font-bold">
                     Rs. {item.price}
                   </div>
                 </div>
