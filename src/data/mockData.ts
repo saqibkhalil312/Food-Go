@@ -6,9 +6,10 @@ import pizzaImage from '../assets/images/artisan_pizza_feast_1787939291690.jpg';
 import chickenImage from '../assets/images/crispy_fried_chicken_1787939309248.jpg';
 import shawarmaImage from '../assets/images/gourmet_shawarma_wrap_1787939326215.jpg';
 import friesImage from '../assets/images/loaded_gourmet_fries_1787940449226.jpg';
+import sandwichImage from '../assets/images/gourmet_club_sandwich_1787942088996.jpg';
 import foodGoLogo from '../assets/images/food_go_logo_1787939950740.jpg';
 
-export { foodGoLogo, burgerImage, pizzaImage, chickenImage, shawarmaImage, friesImage };
+export { foodGoLogo, burgerImage, pizzaImage, chickenImage, shawarmaImage, friesImage, sandwichImage };
 
 export interface SliderSlide {
   id: string;
@@ -85,6 +86,18 @@ export const MENU_SLIDER_ITEMS: SliderSlide[] = [
     image: shawarmaImage,
   },
   {
+    id: 'food-slider-sandwich',
+    title: 'Food Go Royal Triple-Decker Club Sandwich',
+    subtitle: 'Triple toasted layers, succulent chicken, cheddar & signature herb mayo',
+    category: 'Sandwiches',
+    badge: 'Chef Choice • Fresh',
+    badgeColor: 'bg-emerald-600',
+    price: 680,
+    originalPrice: 850,
+    rating: 4.9,
+    image: sandwichImage,
+  },
+  {
     id: 'food-fries-1',
     title: 'Loaded Cheesy Gourmet Fries Platter',
     subtitle: 'Golden fries smothered in hot cheddar sauce, crispy bits & spicy jalapenos',
@@ -115,8 +128,8 @@ export const CATEGORIES: { name: FoodCategory; icon: string; count: number; desc
   { name: 'Pizza', icon: '🍕', count: 6, description: 'Wood-fired crust with molten mozzarella & toppings', bannerImg: pizzaImage },
   { name: 'Fried Chicken', icon: '🍗', count: 5, description: 'Ultra-crispy golden spiced chicken buckets', bannerImg: chickenImage },
   { name: 'Shawarma', icon: '🌯', count: 4, description: 'Authentic rolled garlic & tahini shawarma wraps', bannerImg: shawarmaImage },
-  { name: 'Sandwiches', icon: '🥪', count: 5, description: 'Toasted club sandwiches & submarine melts' },
-  { name: 'Fries', icon: '🍟', count: 6, description: 'Loaded curly, waffle & masala crispy fries' },
+  { name: 'Sandwiches', icon: '🥪', count: 5, description: 'Toasted club sandwiches & submarine melts', bannerImg: sandwichImage },
+  { name: 'Fries', icon: '🍟', count: 6, description: 'Loaded curly, waffle & masala crispy fries', bannerImg: friesImage },
   { name: 'Pasta', icon: '🍝', count: 4, description: 'Creamy Alfredo, spicy Arrabiata & cheesy bakes' },
   { name: 'Wraps', icon: '🌮', count: 4, description: 'Crispy chicken tenders & fajita tortilla wraps' },
   { name: 'Desserts', icon: '🍰', count: 5, description: 'Molten lava cakes, churros & Belgian waffles' },
@@ -124,43 +137,43 @@ export const CATEGORIES: { name: FoodCategory; icon: string; count: number; desc
 ];
 
 export const FOOD_ITEMS: FoodItem[] = [
-  // 1. Signature Burger (USES IMAGE 1)
+  // 1. Signature Gourmet Club Sandwich (USES SANDWICH IMAGE)
   {
     id: 'food-burger-1',
-    name: 'Food Go Grand Double Smash Burger',
-    category: 'Burgers',
-    description: 'Double 100% prime beef patties, melted aged cheddar, caramelized onions, crisp iceberg lettuce, signature secret sauce in a toasted brioche bun.',
-    price: 850,
-    originalPrice: 1050,
+    name: 'Food Go Royal Triple-Decker Club Sandwich',
+    category: 'Sandwiches',
+    description: 'Triple-layered toasted golden bread packed with seasoned grilled chicken, fried farm egg, melted cheddar, crisp lettuce, ripe tomatoes, and signature herb garlic mayo. Served with dipping sauce.',
+    price: 680,
+    originalPrice: 850,
     discountBadge: '20% OFF',
     rating: 4.9,
     reviewCount: 420,
-    deliveryTime: '20-25 mins',
-    calories: 780,
+    deliveryTime: '15-20 mins',
+    calories: 580,
     isPopular: true,
     isFeatured: true,
-    image: burgerImage,
+    image: sandwichImage,
     addonGroups: [
       {
-        id: 'size',
-        title: 'Choose Size',
+        id: 'bread',
+        title: 'Choose Bread Type',
         required: true,
         type: 'single',
         options: [
-          { name: 'Standard Double Patty', price: 0 },
-          { name: 'Triple Patty Deluxe', price: 250 },
-          { name: 'Monster Quad Patty', price: 450 },
+          { name: 'Golden Toasted Brioche', price: 0 },
+          { name: 'Whole Wheat Multi-Grain', price: 40 },
+          { name: 'Garlic Butter Toasted Bread', price: 60 },
         ],
       },
       {
         id: 'spice',
-        title: 'Spice Level',
+        title: 'Spice & Sauce Level',
         required: true,
         type: 'single',
         options: [
-          { name: 'Mild & Creamy', price: 0 },
-          { name: 'Medium Zest', price: 0 },
-          { name: 'Spicy Fire Kick 🔥', price: 0 },
+          { name: 'Mild & Creamy Herb Mayo', price: 0 },
+          { name: 'Medium Zesty Honey Mustard', price: 0 },
+          { name: 'Spicy Sriracha Chili Kick 🔥', price: 0 },
         ],
       },
       {
@@ -168,11 +181,10 @@ export const FOOD_ITEMS: FoodItem[] = [
         title: 'Delicious Add-ons',
         type: 'multiple',
         options: [
-          { name: 'Extra Cheddar Cheese Slice', price: 90 },
-          { name: 'Crispy Beef Bacon Strip', price: 150 },
-          { name: 'Jalapeño Poppers (2pcs)', price: 120 },
-          { name: 'Spicy Garlic Mayo Dip', price: 60 },
-          { name: 'Add Crinkle Cut Fries & Drink', price: 280 },
+          { name: 'Extra Cheddar Cheese Slice', price: 80 },
+          { name: 'Crispy Fried Egg Extra', price: 70 },
+          { name: 'Spicy Garlic Mayo Dip', price: 50 },
+          { name: 'Add Seasoned French Fries & Soft Drink', price: 280 },
         ],
       },
     ],
