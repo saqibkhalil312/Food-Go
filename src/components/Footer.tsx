@@ -196,6 +196,17 @@ export const Footer: React.FC = () => {
                 </div>
               </a>
 
+              <div className="pt-2">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.worldpacklogistics.customerapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all shadow-md w-full justify-center"
+                >
+                  <span>Download Customer App (Google Play)</span>
+                </a>
+              </div>
+
               <div className="flex items-start gap-2 text-stone-400 pt-1 text-[11px]">
                 <MapPin className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
                 <span>{BUSINESS_INFO.company}, Islamabad / Lahore Express Hubs</span>

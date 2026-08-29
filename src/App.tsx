@@ -5,6 +5,8 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { ItemCustomizerModal } from './components/ItemCustomizerModal';
+import { LocationPickerModal } from './components/LocationPickerModal';
+import { RestaurantDetailModal } from './components/RestaurantDetailModal';
 
 // Views
 import { HomeView } from './views/HomeView';
@@ -62,6 +64,12 @@ const AppContent: React.FC = () => {
 
       {/* Item Customizer Modal (Size, Spice, Add-ons) */}
       <ItemCustomizerModal />
+
+      {/* Location Picker & City Selector Modal */}
+      <LocationPickerModal />
+
+      {/* Restaurant / Pizza Shop Detail Modal */}
+      <RestaurantDetailModal />
 
       {/* Global Toast Notification System */}
       <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">

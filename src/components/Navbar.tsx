@@ -14,9 +14,13 @@ import {
   Bike,
   LayoutDashboard,
   UtensilsCrossed,
+  Crosshair,
+  Smartphone,
+  ChevronDown,
 } from 'lucide-react';
 import { useFoodGo } from '../context/FoodGoContext';
 import { BUSINESS_INFO, CATEGORIES, foodGoLogo } from '../data/mockData';
+import { GOOGLE_PLAY_CUSTOMER_APP_URL } from '../data/restaurantsData';
 import { PageView } from '../types/food';
 
 export const Navbar: React.FC = () => {
@@ -31,6 +35,10 @@ export const Navbar: React.FC = () => {
     selectedCategory,
     setSelectedCategory,
     selectedAddress,
+    userLocation,
+    setIsLocationPickerOpen,
+    requestUserLocation,
+    isDetectingLocation,
   } = useFoodGo();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -55,21 +63,27 @@ export const Navbar: React.FC = () => {
               HOT DEAL: Use code <strong className="text-white underline">FOODGO50</strong> for 50% OFF!
             </span>
             <span className="flex items-center gap-1 text-stone-400">
-              <Clock className="w-3.5 h-3.5" /> Average Delivery: 20-25 Mins
+              <Clock className="w-3.5 h-3.5" /> Average Delivery: 15-25 Mins
             </span>
           </div>
-          <div className="flex items-center gap-5 text-stone-300">
+
+          <div className="flex items-center gap-5">
+            <a
+              href={GOOGLE_PLAY_CUSTOMER_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 font-bold transition-colors"
+            >
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>Download Customer App (Google Play)</span>
+            </a>
             <a
               href={`tel:${BUSINESS_INFO.phone}`}
-              className="flex items-center gap-1 hover:text-amber-400 transition-colors font-medium"
+              className="flex items-center gap-1 hover:text-white transition-colors"
             >
               <Phone className="w-3 h-3 text-red-500" />
-              Hotline: {BUSINESS_INFO.phone}
+              <span>Order Hotline: {BUSINESS_INFO.phone}</span>
             </a>
-            <span className="text-stone-600">|</span>
-            <span className="text-stone-400 text-[11px]">
-              By {BUSINESS_INFO.company}
-            </span>
           </div>
         </div>
       </div>
@@ -106,18 +120,30 @@ export const Navbar: React.FC = () => {
             </div>
           </button>
 
-          {/* Delivery Location Pill (Desktop) */}
-          <div className="hidden lg:flex items-center gap-2 bg-stone-100/90 hover:bg-stone-100 px-3 py-1.5 rounded-full border border-stone-200/80 text-xs text-stone-700 cursor-pointer transition-colors max-w-xs truncate">
-            <MapPin className="w-3.5 h-3.5 text-red-600 shrink-0" />
+          {/* Delivery Location Pill (Desktop Interactive) */}
+          <button
+            id="navbar-location-pill"
+            onClick={() => setIsLocationPickerOpen(true)}
+            className="hidden lg:flex items-center gap-2.5 bg-stone-100 hover:bg-stone-200/80 px-3.5 py-1.5 rounded-full border border-stone-200/80 text-xs text-stone-700 cursor-pointer transition-all max-w-xs truncate group text-left"
+            title="Click to select city or auto-detect GPS location"
+          >
+            <div className="w-7 h-7 rounded-full bg-red-600/10 text-red-600 flex items-center justify-center shrink-0 group-hover:bg-red-600 group-hover:text-white transition-colors">
+              <MapPin className="w-3.5 h-3.5" />
+            </div>
             <div className="truncate">
-              <span className="font-bold text-stone-900 block leading-tight">
-                Deliver to: {selectedAddress.label}
-              </span>
-              <span className="text-stone-600 text-[11px] truncate block">
-                {selectedAddress.street}, {selectedAddress.city}
+              <div className="flex items-center gap-1 font-bold text-stone-900 leading-tight">
+                <span className="truncate">Deliver to: {userLocation.city}</span>
+                {userLocation.isLiveGps ? (
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
+                ) : (
+                  <ChevronDown className="w-3 h-3 text-stone-400 group-hover:text-stone-700 shrink-0" />
+                )}
+              </div>
+              <span className="text-stone-500 text-[11px] truncate block">
+                {userLocation.areaName}
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Search Bar */}
           <div className="flex-1 max-w-md relative hidden md:block">

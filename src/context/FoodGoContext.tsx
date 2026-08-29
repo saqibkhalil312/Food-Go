@@ -10,6 +10,7 @@ import {
   DeliveryAddress,
   PaymentMethod,
 } from '../types/food';
+import { RestaurantBranch, UserLocation } from '../types/restaurant';
 import {
   FOOD_ITEMS,
   PROMO_COUPONS,
@@ -18,6 +19,11 @@ import {
   INITIAL_ACTIVE_ORDER,
   BUSINESS_INFO,
 } from '../data/mockData';
+import {
+  RESTAURANTS_DATABASE,
+  CITY_PRESETS,
+  calculateDistanceKm,
+} from '../data/restaurantsData';
 import confetti from 'canvas-confetti';
 
 interface Toast {
@@ -62,6 +68,20 @@ interface FoodGoContextType {
   toggleFavorite: (foodId: string) => void;
   isFavorite: (foodId: string) => boolean;
 
+  // Location & Nearby Restaurants
+  userLocation: UserLocation;
+  setUserLocation: (loc: UserLocation) => void;
+  locationPermissionState: 'prompt' | 'granted' | 'denied' | 'locating';
+  isDetectingLocation: boolean;
+  requestUserLocation: () => Promise<boolean>;
+  selectManualCity: (cityName: string, areaName?: string, coords?: { lat: number; lng: number }) => void;
+  isLocationPickerOpen: boolean;
+  setIsLocationPickerOpen: (open: boolean) => void;
+  nearbyRestaurants: (RestaurantBranch & { distanceKm: number })[];
+  selectedRestaurantModal: (RestaurantBranch & { distanceKm: number }) | null;
+  openRestaurantModal: (rest: RestaurantBranch & { distanceKm: number }) => void;
+  closeRestaurantModal: () => void;
+
   // Orders & Checkout
   orders: Order[];
   activeTrackedOrder: Order | null;
@@ -103,6 +123,176 @@ export const FoodGoProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   
   const [customizingItem, setCustomizingItem] = useState<FoodItem | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Customer Location & Nearby State
+  const [userLocation, setUserLocation] = useState<UserLocation>(() => {
+    try {
+      const saved = localStorage.getItem('foodgo_user_location');
+      if (saved) return JSON.parse(saved);
+    } catch {
+      // ignore
+    }
+    // Default location: Islamabad F-7 / Blue Area
+    return {
+      lat: 33.7215,
+      lng: 73.0551,
+      city: 'Islamabad',
+      areaName: 'F-7 Markaz / Jinnah Super',
+      isLiveGps: false,
+      formattedAddress: 'F-7 Markaz, Islamabad, Pakistan',
+    };
+  });
+
+  const [locationPermissionState, setLocationPermissionState] = useState<'prompt' | 'granted' | 'denied' | 'locating'>('prompt');
+  const [isDetectingLocation, setIsDetectingLocation] = useState(false);
+  const [isLocationPickerOpen, setIsLocationPickerOpen] = useState(false);
+  const [selectedRestaurantModal, setSelectedRestaurantModal] = useState<(RestaurantBranch & { distanceKm: number }) | null>(null);
+
+  // Request Customer Location from browser GPS
+  const requestUserLocation = async (): Promise<boolean> => {
+    if (!('geolocation' in navigator)) {
+      showToast('Geolocation is not supported by your browser.', 'warning');
+      setLocationPermissionState('denied');
+      return false;
+    }
+
+    setIsDetectingLocation(true);
+    setLocationPermissionState('locating');
+
+    return new Promise((resolve) => {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          
+          // Determine closest city from coordinates
+          let closestCity = CITY_PRESETS[0].cityName;
+          let minCityDist = 999999;
+          CITY_PRESETS.forEach((preset) => {
+            const dist = calculateDistanceKm(latitude, longitude, preset.coords.lat, preset.coords.lng);
+            if (dist < minCityDist) {
+              minCityDist = dist;
+              closestCity = preset.cityName;
+            }
+          });
+
+          const newLocation: UserLocation = {
+            lat: latitude,
+            lng: longitude,
+            city: closestCity,
+            areaName: `Current GPS Location (${latitude.toFixed(3)}, ${longitude.toFixed(3)})`,
+            isLiveGps: true,
+            formattedAddress: `GPS Location (${closestCity})`,
+          };
+
+          setUserLocation(newLocation);
+          setLocationPermissionState('granted');
+          setIsDetectingLocation(false);
+          try {
+            localStorage.setItem('foodgo_user_location', JSON.stringify(newLocation));
+          } catch {
+            // ignore
+          }
+
+          // Update default delivery address with detected location
+          setSelectedAddress((prev) => ({
+            ...prev,
+            city: closestCity,
+            street: 'Live GPS Pinpoint',
+            label: 'Current Location',
+          }));
+
+          showToast(`Location detected! Found nearby restaurants in ${closestCity}`, 'success');
+          resolve(true);
+        },
+        (error) => {
+          console.warn('Geolocation access error/denied:', error);
+          setIsDetectingLocation(false);
+          setLocationPermissionState('denied');
+          showToast('GPS access was not granted. You can select your city manually anytime.', 'info');
+          resolve(false);
+        },
+        { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
+      );
+    });
+  };
+
+  // Attempt initial gentle geolocation detection on mount
+  useEffect(() => {
+    // If not already live GPS, check permission or attempt
+    if (!userLocation.isLiveGps && 'permissions' in navigator) {
+      navigator.permissions?.query({ name: 'geolocation' as PermissionName }).then((result) => {
+        if (result.state === 'granted') {
+          requestUserLocation();
+        } else if (result.state === 'denied') {
+          setLocationPermissionState('denied');
+        } else {
+          setLocationPermissionState('prompt');
+        }
+      }).catch(() => {
+        // fallback
+      });
+    }
+  }, []);
+
+  // Manual city / area selector
+  const selectManualCity = (
+    cityName: string,
+    areaName?: string,
+    coords?: { lat: number; lng: number }
+  ) => {
+    const preset = CITY_PRESETS.find((c) => c.cityName.toLowerCase() === cityName.toLowerCase()) || CITY_PRESETS[0];
+    const finalCoords = coords || preset.coords;
+    const finalArea = areaName || preset.defaultArea;
+
+    const newLoc: UserLocation = {
+      lat: finalCoords.lat,
+      lng: finalCoords.lng,
+      city: preset.cityName,
+      areaName: finalArea,
+      isLiveGps: false,
+      formattedAddress: `${finalArea}, ${preset.cityName}`,
+    };
+
+    setUserLocation(newLoc);
+    setLocationPermissionState('granted');
+    try {
+      localStorage.setItem('foodgo_user_location', JSON.stringify(newLoc));
+    } catch {
+      // ignore
+    }
+
+    setSelectedAddress((prev) => ({
+      ...prev,
+      city: preset.cityName,
+      street: finalArea,
+      label: `${preset.cityName} Address`,
+    }));
+
+    showToast(`Location updated to ${finalArea}, ${preset.cityName}`, 'success');
+    setIsLocationPickerOpen(false);
+  };
+
+  // Compute nearby restaurants and pizza shops sorted strictly by distance to userLocation
+  const nearbyRestaurants = RESTAURANTS_DATABASE.map((rest) => {
+    const dist = calculateDistanceKm(
+      userLocation.lat,
+      userLocation.lng,
+      rest.coords.lat,
+      rest.coords.lng
+    );
+    return {
+      ...rest,
+      distanceKm: dist,
+    };
+  }).sort((a, b) => a.distanceKm - b.distanceKm);
+
+  const openRestaurantModal = (rest: RestaurantBranch & { distanceKm: number }) => {
+    setSelectedRestaurantModal(rest);
+  };
+
+  const closeRestaurantModal = () => {
+    setSelectedRestaurantModal(null);
+  };
   
   // Cart state persisted to localStorage if available
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -490,6 +680,18 @@ export const FoodGoProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         favorites,
         toggleFavorite,
         isFavorite,
+        userLocation,
+        setUserLocation,
+        locationPermissionState,
+        isDetectingLocation,
+        requestUserLocation,
+        selectManualCity,
+        isLocationPickerOpen,
+        setIsLocationPickerOpen,
+        nearbyRestaurants,
+        selectedRestaurantModal,
+        openRestaurantModal,
+        closeRestaurantModal,
         orders,
         activeTrackedOrder,
         setActiveTrackedOrder,

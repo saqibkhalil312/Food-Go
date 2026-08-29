@@ -2,6 +2,7 @@ import React from 'react';
 import { HeroSection } from '../components/HeroSection';
 import { MenuImageSlider } from '../components/MenuImageSlider';
 import { CategoryCarousel } from '../components/CategoryCarousel';
+import { NearbyRestaurantsSection } from '../components/NearbyRestaurantsSection';
 import { FoodCard } from '../components/FoodCard';
 import { SpecialOffersBanner } from '../components/SpecialOffersBanner';
 import { HowItWorksSection } from '../components/HowItWorksSection';
@@ -30,10 +31,13 @@ export const HomeView: React.FC = () => {
       {/* 3. Food Categories Carousel */}
       <CategoryCarousel />
 
-      {/* 4. Special Offers & Signature Showcases Banner */}
+      {/* 4. Location-Based Nearby Restaurants & Pizza Shops Section */}
+      <NearbyRestaurantsSection />
+
+      {/* 5. Special Offers & Signature Showcases Banner */}
       <SpecialOffersBanner />
 
-      {/* 5. Featured Chef Specials */}
+      {/* 6. Featured Chef Specials */}
       <section className="py-12 bg-stone-50 border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
@@ -61,13 +65,13 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. How Food Go Works Section */}
+      {/* 7. How Food Go Works Section */}
       <HowItWorksSection />
 
-      {/* 7. Customer Reviews & Testimonials */}
+      {/* 8. Customer Reviews & Testimonials */}
       <TestimonialsSection />
 
-      {/* 8. Mobile App Download Promo */}
+      {/* 9. Mobile App Download Promo */}
       <AppDownloadSection />
     </div>
   );
