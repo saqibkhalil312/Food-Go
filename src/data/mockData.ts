@@ -2,14 +2,36 @@ import { FoodCategory, FoodItem, Coupon, Testimonial, DeliveryAddress, PaymentMe
 
 // Import the distinct, high quality generated food pictures and brand logo
 import burgerImage from '../assets/images/hero_burger_combo_1787939275050.jpg';
-import pizzaImage from '../assets/images/artisan_pizza_feast_1787939291690.jpg';
+import pizzaImage from '../assets/images/artisan_pizza_feast_1787939291690.jpg'; // Supreme Artisan Pizza
+import pepperoniPizzaImage from '../assets/images/gourmet_pepperoni_pizza_1788084291567.jpg'; // Pepperoni Mozzarella Pizza
+import bbqChickenPizzaImage from '../assets/images/bbq_chicken_pizza_1788084308595.jpg'; // Smoky BBQ Chicken Pizza
+import trufflePizzaImage from '../assets/images/truffle_mushroom_pizza_1788084326910.jpg'; // Truffle Four Cheese Pizza
 import chickenImage from '../assets/images/crispy_fried_chicken_1787939309248.jpg';
-import shawarmaImage from '../assets/images/gourmet_shawarma_wrap_1787939326215.jpg';
+import shawarmaImage from '../assets/images/gourmet_shawarma_wrap_1787939326215.jpg'; // ONLY used in 1 single featured showcase
+import shawarmaPlatterImage from '../assets/images/shawarma_platter_dish_1788082755792.jpg'; // Distinct shawarma platter
+import shawarmaRollImage from '../assets/images/spicy_shawarma_roll_1788082781770.jpg'; // Distinct shawarma roll
 import friesImage from '../assets/images/loaded_gourmet_fries_1787940449226.jpg';
 import sandwichImage from '../assets/images/gourmet_club_sandwich_1787942088996.jpg';
+import pastaImage from '../assets/images/creamy_alfredo_pasta_1788084362868.jpg';
+import dessertImage from '../assets/images/chocolate_lava_cake_1788084382853.jpg';
 import foodGoLogo from '../assets/images/food_go_logo_1787939950740.jpg';
 
-export { foodGoLogo, burgerImage, pizzaImage, chickenImage, shawarmaImage, friesImage, sandwichImage };
+export {
+  foodGoLogo,
+  burgerImage,
+  pizzaImage,
+  pepperoniPizzaImage,
+  bbqChickenPizzaImage,
+  trufflePizzaImage,
+  chickenImage,
+  shawarmaImage,
+  shawarmaPlatterImage,
+  shawarmaRollImage,
+  friesImage,
+  sandwichImage,
+  pastaImage,
+  dessertImage,
+};
 
 export interface SliderSlide {
   id: string;
@@ -51,15 +73,15 @@ export const MENU_SLIDER_ITEMS: SliderSlide[] = [
   },
   {
     id: 'food-pizza-1',
-    title: 'Artisan Wood-Fired Feast Pizza',
-    subtitle: 'Golden bubbly crust, pepperoni, fresh mushrooms & mozzarella',
+    title: 'Artisan Wood-Fired Pepperoni Pizza',
+    subtitle: 'Golden bubbly crust, crispy pepperoni cups & molten mozzarella',
     category: 'Pizza',
     badge: 'Bestseller • Hot Deal',
     badgeColor: 'bg-amber-600',
     price: 1450,
     originalPrice: 1750,
     rating: 4.9,
-    image: pizzaImage,
+    image: pepperoniPizzaImage,
   },
   {
     id: 'food-chicken-1',
@@ -83,7 +105,7 @@ export const MENU_SLIDER_ITEMS: SliderSlide[] = [
     price: 520,
     originalPrice: 620,
     rating: 4.9,
-    image: shawarmaImage,
+    image: shawarmaRollImage,
   },
   {
     id: 'food-slider-sandwich',
@@ -127,12 +149,12 @@ export const CATEGORIES: { name: FoodCategory; icon: string; count: number; desc
   { name: 'Burgers', icon: '🍔', count: 8, description: 'Juicy smashed beef & grilled chicken burgers', bannerImg: burgerImage },
   { name: 'Pizza', icon: '🍕', count: 6, description: 'Wood-fired crust with molten mozzarella & toppings', bannerImg: pizzaImage },
   { name: 'Fried Chicken', icon: '🍗', count: 5, description: 'Ultra-crispy golden spiced chicken buckets', bannerImg: chickenImage },
-  { name: 'Shawarma', icon: '🌯', count: 4, description: 'Authentic rolled garlic & tahini shawarma wraps', bannerImg: shawarmaImage },
+  { name: 'Shawarma', icon: '🌯', count: 4, description: 'Authentic rolled garlic & tahini shawarma wraps', bannerImg: shawarmaPlatterImage },
   { name: 'Sandwiches', icon: '🥪', count: 5, description: 'Toasted club sandwiches & submarine melts', bannerImg: sandwichImage },
   { name: 'Fries', icon: '🍟', count: 6, description: 'Loaded curly, waffle & masala crispy fries', bannerImg: friesImage },
-  { name: 'Pasta', icon: '🍝', count: 4, description: 'Creamy Alfredo, spicy Arrabiata & cheesy bakes' },
-  { name: 'Wraps', icon: '🌮', count: 4, description: 'Crispy chicken tenders & fajita tortilla wraps' },
-  { name: 'Desserts', icon: '🍰', count: 5, description: 'Molten lava cakes, churros & Belgian waffles' },
+  { name: 'Pasta', icon: '🍝', count: 4, description: 'Creamy Alfredo, spicy Arrabiata & cheesy bakes', bannerImg: pastaImage },
+  { name: 'Wraps', icon: '🌮', count: 4, description: 'Crispy chicken tenders & fajita tortilla wraps', bannerImg: shawarmaRollImage },
+  { name: 'Desserts', icon: '🍰', count: 5, description: 'Molten lava cakes, churros & Belgian waffles', bannerImg: dessertImage },
   { name: 'Beverages', icon: '🥤', count: 6, description: 'Chilled soft drinks, iced teas & thick milkshakes' },
 ];
 
@@ -190,7 +212,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     ],
   },
 
-  // 2. Artisanal Pizza (USES IMAGE 2)
+  // 2. Artisanal Pepperoni Pizza (USES DISTINCT PEPPERONI PIZZA IMAGE)
   {
     id: 'food-pizza-1',
     name: 'Artisan Wood-Fired Pepperoni & Mozzarella Pizza',
@@ -205,7 +227,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     calories: 1120,
     isPopular: true,
     isFeatured: true,
-    image: pizzaImage,
+    image: pepperoniPizzaImage,
     addonGroups: [
       {
         id: 'crust',
@@ -238,6 +260,87 @@ export const FOOD_ITEMS: FoodItem[] = [
           { name: 'Black Olives & Mushrooms', price: 120 },
           { name: 'Hot Honey Drizzle', price: 90 },
           { name: 'Signature Ranch Dip', price: 70 },
+        ],
+      },
+    ],
+  },
+
+  // 2B. Smoky BBQ Chicken Pizza (USES DISTINCT BBQ PIZZA IMAGE)
+  {
+    id: 'food-pizza-2',
+    name: 'Smoky BBQ Grilled Chicken & Caramelized Onion Pizza',
+    category: 'Pizza',
+    description: 'Freshly baked artisan crust layered with sweet & smoky hickory BBQ glaze, tender grilled chicken chunks, red onions, and melted golden mozzarella cheese.',
+    price: 1520,
+    originalPrice: 1800,
+    discountBadge: 'CHEF PICK',
+    rating: 4.88,
+    reviewCount: 390,
+    deliveryTime: '25-30 mins',
+    calories: 1080,
+    isPopular: true,
+    image: bbqChickenPizzaImage,
+    addonGroups: [
+      {
+        id: 'crust',
+        title: 'Crust Type',
+        required: true,
+        type: 'single',
+        options: [
+          { name: 'Thin & Crispy Artisan', price: 0 },
+          { name: 'Cheesy Garlic Stuffed Crust', price: 220 },
+          { name: 'Deep Pan Fluffy', price: 120 },
+        ],
+      },
+      {
+        id: 'pizza-size',
+        title: 'Select Size',
+        required: true,
+        type: 'single',
+        options: [
+          { name: 'Medium 10" (6 Slices)', price: 0 },
+          { name: 'Large 13" (8 Slices)', price: 400 },
+          { name: 'Jumbo Party 16" (12 Slices)', price: 750 },
+        ],
+      },
+    ],
+  },
+
+  // 2C. Truffle Four-Cheese & Wild Mushroom Pizza (USES DISTINCT TRUFFLE PIZZA IMAGE)
+  {
+    id: 'food-pizza-3',
+    name: 'Italian Truffle Four-Cheese & Wild Mushroom Pizza',
+    category: 'Pizza',
+    description: 'Neapolitan white pizza with truffle-infused cream sauce, sautéed portobello mushrooms, whole milk mozzarella, parmesan shavings, and aromatic fresh oregano.',
+    price: 1650,
+    originalPrice: 1950,
+    discountBadge: 'GOURMET',
+    rating: 4.92,
+    reviewCount: 280,
+    deliveryTime: '25-30 mins',
+    calories: 990,
+    isPopular: true,
+    image: trufflePizzaImage,
+    addonGroups: [
+      {
+        id: 'crust',
+        title: 'Crust Type',
+        required: true,
+        type: 'single',
+        options: [
+          { name: 'Thin & Crispy Artisan', price: 0 },
+          { name: 'Cheesy Garlic Stuffed Crust', price: 220 },
+        ],
+      },
+      {
+        id: 'pizza-size',
+        title: 'Select Size',
+        required: true,
+        type: 'single',
+        options: [
+          { name: 'Medium 10" (6 Slices)', price: 0 },
+          { name: 'Large 13" (8 Slices)', price: 400 },
+          { name: 'Jumbo Party 16" (12 Slices)', price: 750 },
         ],
       },
     ],
@@ -285,7 +388,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     ],
   },
 
-  // 4. Gourmet Shawarma (USES IMAGE 4)
+  // 4. Gourmet Shawarma (USES SHAWARMA PLATTER IMAGE)
   {
     id: 'food-shawarma-1',
     name: 'Classic Beirut Spiced Chicken Shawarma Platter',
@@ -300,7 +403,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     calories: 620,
     isPopular: true,
     isFeatured: true,
-    image: shawarmaImage,
+    image: shawarmaPlatterImage,
     addonGroups: [
       {
         id: 'style',
@@ -327,7 +430,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     ],
   },
 
-  // Additional Menu Items (Re-using category themed graphic representation or clean SVGs without repeating the 4 primary images)
+  // Additional Menu Items
   {
     id: 'food-sandwich-1',
     name: 'Food Go Royal Club Sandwich',
@@ -340,7 +443,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     deliveryTime: '15-20 mins',
     calories: 550,
     isPopular: true,
-    image: shawarmaImage, // Fallback safe
+    image: sandwichImage,
   },
   {
     id: 'food-fries-1',
@@ -354,7 +457,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     deliveryTime: '15-20 mins',
     calories: 610,
     isPopular: true,
-    image: burgerImage, // Fallback safe
+    image: friesImage,
   },
   {
     id: 'food-pasta-1',
@@ -367,7 +470,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     reviewCount: 220,
     deliveryTime: '25-30 mins',
     calories: 820,
-    image: pizzaImage,
+    image: pastaImage,
   },
   {
     id: 'food-wrap-1',
@@ -380,7 +483,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     reviewCount: 180,
     deliveryTime: '15-20 mins',
     calories: 510,
-    image: shawarmaImage,
+    image: shawarmaRollImage,
   },
   {
     id: 'food-dessert-1',
@@ -393,7 +496,7 @@ export const FOOD_ITEMS: FoodItem[] = [
     reviewCount: 310,
     deliveryTime: '15-20 mins',
     calories: 480,
-    image: chickenImage,
+    image: dessertImage,
   },
   {
     id: 'food-beverage-1',

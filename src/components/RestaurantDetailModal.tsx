@@ -242,7 +242,7 @@ export const RestaurantDetailModal: React.FC = () => {
                   {rest.type === 'pizza_shop' ? 'Freshly Baked Pizzas & Specialties' : 'Available Menu Items'}
                 </h3>
                 <p className="text-xs text-stone-600">
-                  Select dishes to add to your order directly
+                  Select dishes to view details and ordering options
                 </p>
               </div>
               <button

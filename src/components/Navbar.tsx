@@ -265,8 +265,18 @@ export const Navbar: React.FC = () => {
             </button>
           </nav>
 
-          {/* Action Buttons: Favorites, Profile, Cart */}
+          {/* Action Buttons: Hotline, Favorites, Profile, Get App */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Hotline Call Pill */}
+            <a
+              href={`tel:${BUSINESS_INFO.phone}`}
+              className="hidden xl:flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 text-stone-800 px-3 py-1.5 rounded-full text-xs font-bold transition-colors"
+              title="Call Order Hotline"
+            >
+              <Phone className="w-3.5 h-3.5 text-red-600" />
+              <span>{BUSINESS_INFO.phone}</span>
+            </a>
+
             {/* Favorites Icon */}
             <button
               id="nav-favorites-btn"
@@ -296,24 +306,17 @@ export const Navbar: React.FC = () => {
               <User className="w-5 h-5" />
             </button>
 
-            {/* Shopping Cart Pill */}
-            <button
-              id="nav-cart-btn"
-              onClick={() => setIsCartOpen(true)}
-              className="flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-3.5 py-2 rounded-full font-bold shadow-md shadow-red-600/20 active:scale-95 transition-all cursor-pointer"
+            {/* Download Customer App CTA */}
+            <a
+              id="nav-get-app-btn"
+              href={GOOGLE_PLAY_CUSTOMER_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-3.5 py-2 rounded-full font-bold shadow-md shadow-red-600/20 active:scale-95 transition-all text-xs cursor-pointer"
             >
-              <div className="relative">
-                <ShoppingBag className="w-5 h-5" />
-                {totalCartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-amber-400 text-stone-900 font-extrabold text-[10px] w-4 h-4 rounded-full flex items-center justify-center animate-bounce">
-                    {totalCartCount}
-                  </span>
-                )}
-              </div>
-              <span className="text-xs sm:text-sm font-bold hidden sm:inline">
-                Cart
-              </span>
-            </button>
+              <Smartphone className="w-4 h-4 text-amber-300" />
+              <span className="font-bold">Get App</span>
+            </a>
 
             {/* Mobile Hamburger Menu Toggle */}
             <button

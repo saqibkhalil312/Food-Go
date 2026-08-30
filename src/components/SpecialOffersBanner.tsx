@@ -8,12 +8,17 @@ import chickenImage from '../assets/images/crispy_fried_chicken_1787939309248.jp
 import shawarmaImage from '../assets/images/gourmet_shawarma_wrap_1787939326215.jpg';
 
 export const SpecialOffersBanner: React.FC = () => {
-  const { applyCoupon, setActivePage, setSelectedCategory } = useFoodGo();
+  const { setActivePage, setSelectedCategory, showToast } = useFoodGo();
   const [copiedCode, setCopiedCode] = React.useState<string | null>(null);
 
-  const handleCopyApply = (code: string) => {
-    applyCoupon(code);
+  const handleCopyCode = (code: string) => {
+    try {
+      navigator.clipboard.writeText(code);
+    } catch {
+      // ignore
+    }
     setCopiedCode(code);
+    showToast(`Voucher code "${code}" copied! Use on Food Go App`, 'success');
     setTimeout(() => setCopiedCode(null), 2500);
   };
 
@@ -29,7 +34,7 @@ export const SpecialOffersBanner: React.FC = () => {
               Special Deals & Combos
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
-              Hot Deals & Discount Banners
+              Hot Deals & Discount Offers
             </h2>
             <p className="text-stone-600 text-sm mt-1">
               Save big on your favorite fast food with our daily promo vouchers and combos.
@@ -38,17 +43,17 @@ export const SpecialOffersBanner: React.FC = () => {
 
           <button
             onClick={() => setActivePage('menu')}
-            className="text-xs sm:text-sm font-bold text-red-600 hover:text-red-700 flex items-center gap-1 shrink-0"
+            className="text-xs sm:text-sm font-bold text-red-600 hover:text-red-700 flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>View All Deals</span>
+            <span>View Full Menu</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* 3 Featured Signature Category Showcase Banners (Using Food Picture 2, 3, and 4) */}
+        {/* 3 Featured Signature Category Showcase Banners */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           
-          {/* Showcase 1: Pizza (Picture 2) */}
+          {/* Showcase 1: Pizza */}
           <div className="relative rounded-3xl overflow-hidden shadow-md bg-stone-900 group flex flex-col justify-end h-72">
             <img
               src={pizzaImage}
@@ -76,15 +81,15 @@ export const SpecialOffersBanner: React.FC = () => {
                     setSelectedCategory('Pizza');
                     setActivePage('menu');
                   }}
-                  className="bg-white hover:bg-stone-100 text-stone-950 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md"
+                  className="bg-white hover:bg-stone-100 text-stone-950 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md cursor-pointer"
                 >
-                  Order Pizza
+                  Explore Pizza
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Showcase 2: Fried Chicken (Picture 3) */}
+          {/* Showcase 2: Fried Chicken */}
           <div className="relative rounded-3xl overflow-hidden shadow-md bg-stone-900 group flex flex-col justify-end h-72">
             <img
               src={chickenImage}
@@ -112,15 +117,15 @@ export const SpecialOffersBanner: React.FC = () => {
                     setSelectedCategory('Fried Chicken');
                     setActivePage('menu');
                   }}
-                  className="bg-white hover:bg-stone-100 text-stone-950 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md"
+                  className="bg-white hover:bg-stone-100 text-stone-950 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md cursor-pointer"
                 >
-                  Order Chicken
+                  Explore Chicken
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Showcase 3: Shawarma (Picture 4) */}
+          {/* Showcase 3: Shawarma */}
           <div className="relative rounded-3xl overflow-hidden shadow-md bg-stone-900 group flex flex-col justify-end h-72">
             <img
               src={shawarmaImage}
@@ -148,9 +153,9 @@ export const SpecialOffersBanner: React.FC = () => {
                     setSelectedCategory('Shawarma');
                     setActivePage('menu');
                   }}
-                  className="bg-white hover:bg-stone-100 text-stone-950 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md"
+                  className="bg-white hover:bg-stone-100 text-stone-950 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-md cursor-pointer"
                 >
-                  Order Shawarma
+                  Explore Shawarma
                 </button>
               </div>
             </div>
@@ -182,16 +187,16 @@ export const SpecialOffersBanner: React.FC = () => {
                   Min: Rs. {coupon.minOrder}
                 </span>
                 <button
-                  onClick={() => handleCopyApply(coupon.code)}
-                  className="bg-stone-900 hover:bg-black text-white text-xs font-bold px-2.5 py-1 rounded-lg transition-all flex items-center gap-1"
+                  onClick={() => handleCopyCode(coupon.code)}
+                  className="bg-stone-900 hover:bg-black text-white text-xs font-bold px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 cursor-pointer"
                 >
                   {copiedCode === coupon.code ? (
                     <>
-                      <Check className="w-3 h-3 text-emerald-400" /> Applied
+                      <Check className="w-3 h-3 text-emerald-400" /> Copied!
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3 h-3" /> Apply
+                      <Copy className="w-3 h-3" /> Copy Code
                     </>
                   )}
                 </button>

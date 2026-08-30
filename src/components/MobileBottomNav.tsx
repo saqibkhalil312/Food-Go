@@ -1,14 +1,13 @@
 import React from 'react';
-import { Home, Utensils, Clock, User, ShoppingBag, LayoutDashboard, Bike } from 'lucide-react';
+import { Home, Utensils, Clock, User, Smartphone, MapPin } from 'lucide-react';
 import { useFoodGo } from '../context/FoodGoContext';
+import { GOOGLE_PLAY_CUSTOMER_APP_URL } from '../data/restaurantsData';
 import { PageView } from '../types/food';
 
 export const MobileBottomNav: React.FC = () => {
-  const { activePage, setActivePage, cart, setIsCartOpen } = useFoodGo();
+  const { activePage, setActivePage, setIsLocationPickerOpen } = useFoodGo();
 
-  const totalCartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
-
-  const navItems: { id: PageView; label: string; icon: React.ReactNode; badge?: number }[] = [
+  const navItems: { id: PageView; label: string; icon: React.ReactNode }[] = [
     { id: 'home', label: 'Home', icon: <Home className="w-5 h-5" /> },
     { id: 'menu', label: 'Menu', icon: <Utensils className="w-5 h-5" /> },
     { id: 'tracking', label: 'Track', icon: <Clock className="w-5 h-5" /> },
@@ -42,21 +41,18 @@ export const MobileBottomNav: React.FC = () => {
           );
         })}
 
-        {/* Floating Cart Button */}
-        <button
-          onClick={() => setIsCartOpen(true)}
-          className="flex flex-col items-center justify-center flex-1 py-1 text-red-600 font-bold"
+        {/* Direct Google Play Customer App Download */}
+        <a
+          href={GOOGLE_PLAY_CUSTOMER_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center flex-1 py-1 text-emerald-600 font-bold"
         >
-          <div className="relative bg-red-600 text-white p-2 rounded-full shadow-md -mt-4 ring-4 ring-white">
-            <ShoppingBag className="w-4 h-4" />
-            {totalCartCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-amber-400 text-stone-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">
-                {totalCartCount}
-              </span>
-            )}
+          <div className="relative bg-emerald-600 text-white p-2 rounded-full shadow-md -mt-4 ring-4 ring-white">
+            <Smartphone className="w-4 h-4" />
           </div>
-          <span className="text-[10px] mt-1 text-stone-700 font-bold">Cart</span>
-        </button>
+          <span className="text-[10px] mt-1 text-stone-700 font-bold">App</span>
+        </a>
       </div>
     </div>
   );

@@ -3,7 +3,6 @@ import { FoodGoProvider, useFoodGo } from './context/FoodGoContext';
 import { Navbar } from './components/Navbar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Footer } from './components/Footer';
-import { CartDrawer } from './components/CartDrawer';
 import { ItemCustomizerModal } from './components/ItemCustomizerModal';
 import { LocationPickerModal } from './components/LocationPickerModal';
 import { RestaurantDetailModal } from './components/RestaurantDetailModal';
@@ -11,7 +10,6 @@ import { RestaurantDetailModal } from './components/RestaurantDetailModal';
 // Views
 import { HomeView } from './views/HomeView';
 import { MenuView } from './views/MenuView';
-import { CheckoutView } from './views/CheckoutView';
 import { OrderTrackingView } from './views/OrderTrackingView';
 import { UserProfileView } from './views/UserProfileView';
 import { AdminDashboardView } from './views/AdminDashboardView';
@@ -28,8 +26,6 @@ const AppContent: React.FC = () => {
         return <HomeView />;
       case 'menu':
         return <MenuView />;
-      case 'checkout':
-        return <CheckoutView />;
       case 'tracking':
         return <OrderTrackingView />;
       case 'profile':
@@ -59,10 +55,7 @@ const AppContent: React.FC = () => {
       {/* Mobile-Only Bottom Navigation */}
       <MobileBottomNav />
 
-      {/* Shopping Cart Drawer */}
-      <CartDrawer />
-
-      {/* Item Customizer Modal (Size, Spice, Add-ons) */}
+      {/* Item Details Modal */}
       <ItemCustomizerModal />
 
       {/* Location Picker & City Selector Modal */}

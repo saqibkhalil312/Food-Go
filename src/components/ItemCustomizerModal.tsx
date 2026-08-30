@@ -1,21 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { X, Plus, Minus, Check, Flame, Sparkles } from 'lucide-react';
+import { X, Check, Flame, Phone, Smartphone, Star, Clock } from 'lucide-react';
 import { useFoodGo } from '../context/FoodGoContext';
-import { CartItem, SelectedAddon } from '../types/food';
+import { BUSINESS_INFO } from '../data/mockData';
+import { GOOGLE_PLAY_CUSTOMER_APP_URL } from '../data/restaurantsData';
+import { SelectedAddon } from '../types/food';
 
 export const ItemCustomizerModal: React.FC = () => {
-  const { customizingItem, closeCustomizer, addToCart } = useFoodGo();
+  const { customizingItem, closeCustomizer } = useFoodGo();
 
-  const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedSpice, setSelectedSpice] = useState<string>('');
   const [selectedAddons, setSelectedAddons] = useState<SelectedAddon[]>([]);
-  const [specialInstructions, setSpecialInstructions] = useState('');
 
   useEffect(() => {
     if (customizingItem) {
-      setQuantity(1);
-      setSpecialInstructions('');
       setSelectedAddons([]);
 
       // Initialize default single selections
@@ -33,7 +31,7 @@ export const ItemCustomizerModal: React.FC = () => {
 
   if (!customizingItem) return null;
 
-  // Calculate live item price based on base price, size increment, and add-ons
+  // Calculate estimated item price based on base price, size increment, and add-ons
   const calculateUnitPrice = (): number => {
     let price = customizingItem.price;
 
@@ -55,7 +53,6 @@ export const ItemCustomizerModal: React.FC = () => {
   };
 
   const unitPrice = calculateUnitPrice();
-  const totalPrice = unitPrice * quantity;
 
   const handleAddonToggle = (groupId: string, optionName: string, price: number) => {
     setSelectedAddons((prev) => {
@@ -68,26 +65,10 @@ export const ItemCustomizerModal: React.FC = () => {
     });
   };
 
-  const handleConfirm = () => {
-    const newCartItem: CartItem = {
-      cartItemId: `cart-${customizingItem.id}-${Date.now()}`,
-      food: customizingItem,
-      quantity,
-      selectedSize: selectedSize || undefined,
-      selectedSpice: selectedSpice || undefined,
-      selectedAddons,
-      specialInstructions: specialInstructions.trim() || undefined,
-      itemTotalPrice: totalPrice,
-    };
-
-    addToCart(newCartItem);
-    closeCustomizer();
-  };
-
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200">
       <div
-        className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] sm:max-h-[85vh] flex flex-col animate-in slide-in-from-bottom-5 duration-300"
+        className="bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] sm:max-h-[88vh] flex flex-col animate-in slide-in-from-bottom-5 duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Food Image & Close Button */}
@@ -96,21 +77,32 @@ export const ItemCustomizerModal: React.FC = () => {
             src={customizingItem.image}
             alt={customizingItem.name}
             className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           
           <button
             onClick={closeCustomizer}
-            className="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2 rounded-full backdrop-blur-md transition-colors"
+            className="absolute top-4 right-4 bg-black/60 hover:bg-black text-white p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
           <div className="absolute bottom-4 left-4 right-4 text-white">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-black/50 px-2 py-0.5 rounded-md">
-              {customizingItem.category}
-            </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white mt-1">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-black/50 px-2 py-0.5 rounded-md">
+                {customizingItem.category}
+              </span>
+              <span className="text-xs bg-stone-900/80 px-2 py-0.5 rounded text-amber-300 font-bold flex items-center gap-1">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                {customizingItem.rating}
+              </span>
+              <span className="text-xs bg-stone-900/80 px-2 py-0.5 rounded text-stone-200 font-medium flex items-center gap-1">
+                <Clock className="w-3 h-3 text-red-400" />
+                {customizingItem.deliveryTime}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white">
               {customizingItem.name}
             </h2>
             <p className="text-xs text-stone-200 line-clamp-1 mt-0.5">
@@ -119,8 +111,28 @@ export const ItemCustomizerModal: React.FC = () => {
           </div>
         </div>
 
-        {/* Scrollable Customization Options */}
+        {/* Scrollable Dish Details & Options */}
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6">
+          {/* Price & Summary */}
+          <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200 flex items-center justify-between">
+            <div>
+              <span className="text-xs text-stone-600 font-semibold block">Estimated Meal Price</span>
+              <span className="text-2xl font-black text-stone-900">Rs. {unitPrice}</span>
+            </div>
+            {customizingItem.calories && (
+              <span className="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+                {customizingItem.calories} kcal / serving
+              </span>
+            )}
+          </div>
+
+          {/* Description */}
+          <div className="space-y-1">
+            <h4 className="text-xs font-bold text-stone-500 uppercase tracking-wider">About this dish</h4>
+            <p className="text-xs text-stone-700 leading-relaxed">{customizingItem.description}</p>
+          </div>
+
+          {/* Customization Options */}
           {customizingItem.addonGroups?.map((group) => (
             <div key={group.id} className="space-y-3">
               <div className="flex items-center justify-between">
@@ -128,12 +140,12 @@ export const ItemCustomizerModal: React.FC = () => {
                   <span>{group.title}</span>
                   {group.required && (
                     <span className="text-[10px] bg-red-100 text-red-700 font-bold px-1.5 py-0.5 rounded">
-                      Required
+                      Options
                     </span>
                   )}
                 </h4>
                 <span className="text-xs text-stone-600">
-                  {group.type === 'single' ? 'Pick 1' : 'Optional'}
+                  {group.type === 'single' ? 'Pick 1' : 'Optional Extra'}
                 </span>
               </div>
 
@@ -176,7 +188,7 @@ export const ItemCustomizerModal: React.FC = () => {
                         <span className="text-xs font-semibold">{opt.name}</span>
                       </div>
                       <span className="text-xs font-bold text-stone-900">
-                        {opt.price > 0 ? `+Rs. ${opt.price}` : 'Free'}
+                        {opt.price > 0 ? `+Rs. ${opt.price}` : 'Included'}
                       </span>
                     </button>
                   );
@@ -184,53 +196,31 @@ export const ItemCustomizerModal: React.FC = () => {
               </div>
             </div>
           ))}
-
-          {/* Special Instructions */}
-          <div className="space-y-2">
-            <label className="text-xs font-bold text-stone-800 block">
-              Special Kitchen Instructions (Optional)
-            </label>
-            <input
-              type="text"
-              value={specialInstructions}
-              onChange={(e) => setSpecialInstructions(e.target.value)}
-              placeholder="e.g. Extra napkins, less sauce, ring bell twice..."
-              className="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-200 rounded-xl text-xs text-stone-900 placeholder-stone-600 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-red-500/20 focus:border-red-500"
-            />
-          </div>
         </div>
 
-        {/* Modal Footer: Quantity & Confirm */}
-        <div className="p-4 sm:p-5 bg-stone-50 border-t border-stone-200 flex items-center justify-between gap-4 shrink-0">
-          {/* Quantity selector */}
-          <div className="flex items-center bg-white border border-stone-300 rounded-xl p-1 shadow-xs">
-            <button
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              disabled={quantity <= 1}
-              className="p-1.5 rounded-lg text-stone-700 hover:bg-stone-100 disabled:opacity-30"
+        {/* Modal Footer: Direct Order Options (Food Go Customer App & Phone Hotline) */}
+        <div className="p-4 sm:p-5 bg-stone-50 border-t border-stone-200 space-y-3 shrink-0">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              id="order-via-app-btn"
+              href={GOOGLE_PLAY_CUSTOMER_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-extrabold py-3 px-4 rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-xs text-center cursor-pointer"
             >
-              <Minus className="w-4 h-4" />
-            </button>
-            <span className="w-8 text-center font-extrabold text-sm text-stone-900">
-              {quantity}
-            </span>
-            <button
-              onClick={() => setQuantity((q) => q + 1)}
-              className="p-1.5 rounded-lg text-stone-700 hover:bg-stone-100"
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-          </div>
+              <Smartphone className="w-4 h-4" />
+              <span>Order on Customer App</span>
+            </a>
 
-          {/* Add to Cart CTA */}
-          <button
-            id="modal-add-to-cart-btn"
-            onClick={handleConfirm}
-            className="flex-1 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-extrabold py-3 px-5 rounded-2xl shadow-lg shadow-red-600/20 active:scale-95 transition-all flex items-center justify-between text-sm"
-          >
-            <span>Add to Order</span>
-            <span>Rs. {totalPrice}</span>
-          </button>
+            <a
+              id="order-via-call-btn"
+              href={`tel:${BUSINESS_INFO.phone}`}
+              className="bg-stone-900 hover:bg-black text-white font-extrabold py-3 px-4 rounded-2xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-xs text-center cursor-pointer"
+            >
+              <Phone className="w-4 h-4 text-red-500" />
+              <span>Call Hotline ({BUSINESS_INFO.phone})</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -131,15 +131,15 @@ export const HowItWorksSection: React.FC = () => {
                 onClick={() => setActivePage('menu')}
                 className="w-full bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 text-sm cursor-pointer"
               >
-                <span>Order Now</span>
+                <span>Explore Full Menu</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <button
-                onClick={() => setActivePage('tracking')}
+              <a
+                href={`tel:03070786804`}
                 className="w-full bg-stone-800 hover:bg-stone-700 text-white border border-stone-700 font-bold px-6 py-3 rounded-2xl transition-colors text-xs text-center cursor-pointer"
               >
-                Track Live Order
-              </button>
+                Call Hotline: 0307 0786804
+              </a>
             </div>
           </div>
         </div>

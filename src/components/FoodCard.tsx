@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, Star, Clock, Plus, Flame } from 'lucide-react';
+import { Heart, Star, Clock, Eye, Flame } from 'lucide-react';
 import { FoodItem } from '../types/food';
 import { useFoodGo } from '../context/FoodGoContext';
 
@@ -8,13 +8,14 @@ interface FoodCardProps {
 }
 
 export const FoodCard: React.FC<FoodCardProps> = ({ food }) => {
-  const { toggleFavorite, isFavorite, openCustomizer, quickOrderDish } = useFoodGo();
+  const { toggleFavorite, isFavorite, openCustomizer } = useFoodGo();
   const favorite = isFavorite(food.id);
 
   return (
     <div
       id={`food-card-${food.id}`}
-      className="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group"
+      onClick={() => openCustomizer(food)}
+      className="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col group cursor-pointer"
     >
       {/* Image & Badges Container */}
       <div className="relative h-48 sm:h-52 w-full bg-stone-100 overflow-hidden">
@@ -106,24 +107,17 @@ export const FoodCard: React.FC<FoodCardProps> = ({ food }) => {
           </div>
 
           <div className="flex items-center gap-1.5">
-            {food.addonGroups && food.addonGroups.length > 0 ? (
-              <button
-                id={`customize-btn-${food.id}`}
-                onClick={() => openCustomizer(food)}
-                className="bg-stone-900 hover:bg-black text-white text-xs font-bold px-3 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1"
-              >
-                <span>Customize</span>
-              </button>
-            ) : (
-              <button
-                id={`add-btn-${food.id}`}
-                onClick={() => quickOrderDish(food)}
-                className="bg-red-600 hover:bg-red-700 text-white p-2 sm:px-3 sm:py-2 rounded-xl font-bold text-xs transition-all shadow-md shadow-red-600/20 active:scale-95 flex items-center gap-1"
-              >
-                <Plus className="w-4 h-4" />
-                <span className="hidden sm:inline">Add</span>
-              </button>
-            )}
+            <button
+              id={`view-btn-${food.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                openCustomizer(food);
+              }}
+              className="bg-stone-900 hover:bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1 cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>Details</span>
+            </button>
           </div>
         </div>
       </div>
